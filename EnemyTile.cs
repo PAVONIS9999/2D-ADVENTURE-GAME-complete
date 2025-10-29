@@ -8,9 +8,10 @@ namespace _2D_ADVENTURE_GAME
 {
     abstract class EnemyTile : CharacterTile
     {
-        public EnemyTile(Position position ,int HitPoints, int AttackPower) : base(position, HitPoints,AttackPower)
+        protected Level level;
+        public EnemyTile(Position position ,int HitPoints, int AttackPower, Level level) : base(position, HitPoints,AttackPower)
         {
-        
+            this.level = level;
         }
 
         public abstract bool GetMove(out Tile tile); // method to indicate tile enemy will move to

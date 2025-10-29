@@ -9,6 +9,7 @@ namespace _2D_ADVENTURE_GAME
     internal class EmptyTile : Tile
     {
         //constructor accepting position parameter and passing it on to base class
+     
         public EmptyTile(Position position) : base(position)
         {
         }

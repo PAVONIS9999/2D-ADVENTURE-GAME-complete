@@ -86,7 +86,8 @@ namespace _2D_ADVENTURE_GAME
             for (int i = 0; i < NumOfSpawn; i++)
             {
                 Position enemyPos = GetRandomEmptyPosition();
-                enemyTiles[i] = CreateTile(TileType.Enemy, enemyPos) as EnemyTile;
+                enemyTiles[i] = new GruntTile(enemyPos, this);
+                // enemyTiles[i] = CreateTile(TileType.Enemy, enemyPos) as EnemyTile;
                 TileArray[enemyPos.X, enemyPos.Y] = enemyTiles[i];
             }
             PickUp = new PickUpTile[numberofpickups];
@@ -145,7 +146,7 @@ namespace _2D_ADVENTURE_GAME
                 break;
 
                 case TileType.Enemy:
-                    tile = new GruntTile(position);//creating grunt enemy in position
+                    tile = new GruntTile(position, this);//creating grunt enemy in position
                  break;
 
                 case TileType.Pickup:

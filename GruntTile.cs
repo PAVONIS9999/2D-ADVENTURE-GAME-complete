@@ -10,7 +10,7 @@ namespace _2D_ADVENTURE_GAME
 {
     internal class GruntTile : EnemyTile
     {
-        public GruntTile(Position position) : base(position, 10, 1) //passing grunts attack power and health to the base class
+        public GruntTile(Position position, Level level) : base(position, 10, 1, level) //passing grunts attack power and health to the base class
         {
 
         }
