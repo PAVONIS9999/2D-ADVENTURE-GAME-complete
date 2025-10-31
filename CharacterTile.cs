@@ -18,7 +18,10 @@ namespace _2D_ADVENTURE_GAME
 
         private int doubleDamageCount;
 
-        public void s
+        public void SetDoubleDamage(int damage)
+        {
+            doubleDamageCount += damage;
+        }
 
 
         public CharacterTile(Position position, int HitPoints, int AttackPower) : base(position) //inherting from base class
@@ -60,9 +63,18 @@ namespace _2D_ADVENTURE_GAME
                 hitPoints = 0;
             }
         }
-        public void Attack(CharacterTile target) // attack damage for part 2
+        public void Attack(CharacterTile target) // attack damage updated method
         {
-            target.TakeDamage(this.attackPower);
+
+            int damageToDeal = AttackPower;
+
+            if ( doubleDamageCount > 0 )
+            {
+                damageToDeal *= 2;
+                doubleDamageCount--;
+            }
+
+            target.TakeDamage(damageToDeal);
         }
 
         public bool IsDead //checking if hero is dead
