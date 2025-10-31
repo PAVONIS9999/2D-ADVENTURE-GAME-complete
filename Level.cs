@@ -146,7 +146,7 @@ namespace _2D_ADVENTURE_GAME
                 break;
 
                 case TileType.Enemy:
-                    tile = new GruntTile(position, this);//creating grunt enemy in position
+                    tile = CreateEnemyTile(position);//creating enemies based of chance
                  break;
 
                 case TileType.Pickup:
@@ -271,6 +271,21 @@ namespace _2D_ADVENTURE_GAME
                 }
             }
         }
+
+        private EnemyTile CreateEnemyTile(Position position)
+        {
+            Random r = new Random();
+            int Chance = r.Next(1, 101);
+
+            if (Chance <= 50)
+                return new GruntTile(position, this);
+            else if (Chance <= 80)
+                return new WarlockTile(position, this);
+            else
+                return new TyrantTile(position, this);
+        }
+
+
     }
 }
 

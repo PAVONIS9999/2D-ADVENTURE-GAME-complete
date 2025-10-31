@@ -16,6 +16,10 @@ namespace _2D_ADVENTURE_GAME
 
         public Tile[] vision;
 
+        private int doubleDamageCount;
+
+        public void s
+
 
         public CharacterTile(Position position, int HitPoints, int AttackPower) : base(position) //inherting from base class
         {
