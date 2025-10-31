@@ -146,11 +146,12 @@ namespace _2D_ADVENTURE_GAME
                 break;
 
                 case TileType.Enemy:
-                    tile = CreateEnemyTile(position);//creating enemies based of chance
+                    tile = CreateEnemyTile(position);//creating enemies based on chance
                  break;
 
-                case TileType.Pickup:
-                    return new HealthPickUpTile(position);
+                case TileType.Pickup: //creating PickupTiles based on chance
+                    tile = CreatePickupTile(position);
+                    break;
 
             }
             TileArray[position.X, position.Y] = tile;
@@ -272,7 +273,7 @@ namespace _2D_ADVENTURE_GAME
             }
         }
 
-        private EnemyTile CreateEnemyTile(Position position)
+        private EnemyTile CreateEnemyTile(Position position) //method to create new EnemyTile based on chance
         {
             Random r = new Random();
             int Chance = r.Next(1, 101);
@@ -285,6 +286,16 @@ namespace _2D_ADVENTURE_GAME
                 return new TyrantTile(position, this);
         }
 
+        private PickUpTile CreatePickupTile(Position position) //method to create new PickupTiles based on chance
+        {
+            Random r = new Random();
+            int Chance = r.Next(100);
+
+            if (Chance < 66)
+                return new HealthPickUpTile(position);
+            else
+                return new AttackBuffPickupTile(position);
+        }
 
     }
 }
